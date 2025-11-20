@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reseñas de Mi Restaurante</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+        }
+        #background-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Cubre todo el fondo sin distorsionar */
+            z-index: -1; /* Detrás del contenido */
+        }
+        .container {
+            background-color: rgba(255, 255, 255, 0.2); /* Fondo semi-transparente para que el video se vea detrás */
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            position: relative; /* Asegura que esté por encima del video */
+            z-index: 1;
+        }
+        h1 {
+            color: #ee1506;
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+        .form-embed {
+            width: 100%;
+            height: 600px; /* Ajusta la altura según sea necesario */
+            border: none;
+            overflow: hidden;
+        }
+        footer {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #777;
+        }
+        header {
+    text-align: center;
+    padding: 2rem;
+}
+
+header {
+    position: relative; /* Permite posicionar el video dentro del header */
+    padding: 1rem;
+    overflow: hidden; /* Evita que el video se desborde */
+}
+header {
+    position: relative;
+    min-height: 200px; /* Altura mínima para el header */
+}
+        .logo {
+    width:250px; /* Tamaño pequeño para el logo */
+    height: auto; /* Mantiene la proporción */
+    margin-right: 1rem; /* Espacio entre el logo y el texto */
+    animation: jump 1.5s ease-in-out infinite, /* Animación de salto */
+              intermittent 6s infinite; /* Controla la intermitencia */
+        }
+
+/* Animación de salto */
+@keyframes jump {
+    0% {
+        transform: translateY(0); /* Posición inicial */
+    }
+    50% {
+        transform: translateY(-10px); /* Sube 10px */
+    }
+    100% {
+        transform: translateY(0); /* Vuelve a la posición inicial */
+    }
+}
+/* Media Queries para Responsividad */
+        @media (max-width: 768px) { /* Para tablets y móviles */
+            body {
+                align-items: flex-start; /* Alinea al top para mejor scroll */
+                min-height: auto; /* Permite scroll si es necesario */
+                padding: 10px;
+            }
+            .container {
+                padding: 15px;
+                max-width: 100%; /* Ocupa todo el ancho en móviles */
+                border-radius: 5px; /* Menos redondeo para ahorrar espacio */
+            }
+            h1 {
+                font-size: 1.5em;
+            }
+            p {
+                font-size: 1em;
+            }
+            .form-embed {
+                height: 400px; /* Reduce altura para móviles */
+            }
+            #background-video {
+                object-fit: cover; /* Asegura que cubra sin distorsión */
+            }
+        }
+
+        @media (max-width: 480px) { /* Para móviles pequeños */
+            .container {
+                padding: 10px;
+            }
+            h1 {
+                font-size: 1.2em;
+            }
+            p {
+                font-size: 0.9em;
+            }
+            .form-embed {
+                height: 300px; /* Aún más pequeña para evitar scroll excesivo */
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <video id="background-video" autoplay muted loop playsinline class="header-video">
+        <source src="videoplayback.mp4" type="video/mp4">
+    </video>
+</header>
+
+    <div class="container">
+        <div class="header-container">
+        <img src="tere-Photoroom-Photoroom.png" alt="La Tabla de Tere" class="logo">
+        </div>
+        <h1>¡Deja tu reseña sobre nuestro restaurante!</h1>
+        <p>Tu opinión nos ayuda a mejorar. Completa el formulario a continuación y recibiré las respuestas directamente en mi correo de Gmail.</p>
+        
+        <!-- Aquí inserta el código de embed de tu Google Form -->
+        <!-- Ejemplo: <iframe src="https://docs.google.com/forms/d/e/TU_ID_DEL_FORMULARIO/viewform?embedded=true" width="100%" height="600" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe> -->
+        <iframe class="form-embed" src="https://docs.google.com/forms/d/e/1FAIpQLSfdK5tv-nbHK-Xz_1f_fmJiUxD9Jx-2ISPax02uBWSauZpikg/viewform?embedded=true" width="640" height="885" frameborder="0" marginheight="0" marginwidth="0">
+            Cargando…
+        </iframe>
+        
+        <footer>Powered by Google Forms</footer>
+    </div>
+</body>
+</html>
